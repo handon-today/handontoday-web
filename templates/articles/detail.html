@@ -11,6 +11,27 @@
 {% block twitter_description %}{{ article.deck|default:article.body|striptags|truncatechars:160 }}{% endblock %}
 {% block twitter_image %}{% if article.image_url %}{{ article.image_url }}{% else %}https://handontoday.com/static/images/og-default.png{% endif %}{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ article.title|striptags|escapejs }}",
+  "datePublished": "{{ article.published_at|date:'c' }}",
+  "dateModified": "{{ article.updated_at|date:'c' }}",
+  "author": {"@type": "Organization", "name": "한돈투데이"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "한돈투데이",
+    "logo": {"@type": "ImageObject", "url": "https://handontoday.com/static/images/og-default.png"}
+  },
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://handontoday.com{{ request.path }}"},
+  "image": "{% if article.image_url %}{{ article.image_url }}{% else %}https://handontoday.com/static/images/og-default.png{% endif %}",
+  "description": "{{ article.deck|default:article.title|striptags|truncatechars:160|escapejs }}"
+}
+</script>
+{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/detail.css' %}">
 {% endblock %}
