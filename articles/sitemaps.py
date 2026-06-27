@@ -22,6 +22,8 @@ class ArticleSitemap(HanDonSitemap):
 
     def location(self, obj):
         slug = obj.slug or 'no-slug'
+        if obj.category == '만평':
+            return f'/manhwa/{obj.id}-{slug}/'
         return f'/article/{obj.id}-{slug}/'
 
 
