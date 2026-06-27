@@ -81,6 +81,15 @@ class ArticleDetailView(DetailView):
         article_id = self.kwargs.get('article_id')
         slug = self.kwargs.get('slug')
         article = get_object_or_404(Article, id=article_id, publish_status='published')
+
+        # 만평은 전용 경로(/manhwa/)로 301 리다이렉트
+        if article.category == '만평':
+            manhwa_url = reverse('articles:manhwa_detail', kwargs={
+                'article_id': article.id,
+                'slug': article.slug or 'no-slug',
+            })
+            raise self._redirect_exception(manhwa_url)
+
         correct_slug = article.slug or 'no-slug'
         if slug != correct_slug:
             correct_url = reverse('articles:detail', kwargs={
