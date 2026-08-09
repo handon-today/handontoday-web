@@ -455,8 +455,6 @@
               {% else %}cat-global{% endif %}">{{ article.category }}</span>
             <span class="meta-dot">•</span>
             <span class="meta-text">{{ article.published_at|date:"Y.m.d" }}</span>
-            <span class="meta-dot">•</span>
-            <span class="meta-text">조회 {{ article.view_count|intcomma }}</span>
           </div>
           <h2 class="card-title">
             <a href="{{ article_url }}" class="card-title-link">{{ article.title }}</a>

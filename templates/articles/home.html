@@ -167,8 +167,6 @@
           <span class="cat-badge {% if article.category == '국내' %}cat-domestic{% else %}cat-global{% endif %}">{{ article.category }}</span>
           <span class="meta-dot">•</span>
           <span class="meta-text">{{ article.published_at|date:"m.d" }}</span>
-          <span class="meta-dot">•</span>
-          <span class="meta-text">조회 {{ article.view_count }}</span>
         </div>
         <h2 class="card-title">
           <a href="{% url 'articles:detail' article.id article.slug %}" class="card-title-link">{{ article.title }}</a>
