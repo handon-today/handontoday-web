@@ -103,15 +103,8 @@ class Article(models.Model):
         return self.body_html or self.body_markdown
 
     # SOURCE_BOX_V1 — 기사 하단 "원문 출처" 박스용
+    # SOURCE_BOX_V2 — 공공기관만 표시 (전문지·해외 매체 링크는 출력 안 함)
     SOURCE_NAME_BY_DOMAIN = {
-        'pigpeople.net': '돼지와사람',
-        'pignpork.com': '한돈뉴스',
-        'pigtimes.co.kr': '양돈타임스',
-        'handonnews.kr': '라이브한돈뉴스',
-        'thepigsite.com': 'The Pig Site',
-        'pigprogress.net': 'Pig Progress',
-        'nationalhogfarmer.com': 'National Hog Farmer',
-        'pig333.com': 'pig333',
         'mafra.go.kr': '농림축산식품부',
         'rda.go.kr': '농촌진흥청',
         'ekape.or.kr': '축산물품질평가원',
@@ -120,7 +113,7 @@ class Article(models.Model):
 
     @property
     def source_links(self):
-        """[{name, title, url}] — http(s) 링크만. 매체명은 도메인으로 찾고 없으면 도메인 그대로."""
+        """[{name, title, url}] — 공공기관(SOURCE_NAME_BY_DOMAIN) http(s) 링크만."""
         from urllib.parse import urlparse
         urls = self.source_urls if isinstance(self.source_urls, list) else []
         titles = self.source_titles if isinstance(self.source_titles, list) else []
@@ -134,11 +127,13 @@ class Article(models.Model):
             host = (urlparse(url).hostname or '').lower()
             if host.startswith('www.'):
                 host = host[4:]
-            name = host
+            name = None
             for domain, label in self.SOURCE_NAME_BY_DOMAIN.items():
                 if host == domain or host.endswith('.' + domain):
                     name = label
                     break
+            if name is None:
+                continue
             title = titles[i] if i < len(titles) and isinstance(titles[i], str) else ''
             links.append({'name': name, 'title': title.strip(), 'url': url})
         return links
