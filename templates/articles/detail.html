@@ -34,6 +34,17 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/detail.css' %}">
+{# SOURCE_BOX_V1 #}
+<style>
+.source-box { max-width: 720px; margin: -48px auto 64px; padding: 0 var(--space-xl); }
+.source-box-inner { border-top: 1px solid var(--line); padding-top: var(--space-md); }
+.source-box-head { font-size: 13px; font-weight: 700; color: var(--ink-soft); margin: 0 0 var(--space-sm); letter-spacing: 0.02em; }
+.source-box ul { list-style: none; margin: 0; padding: 0; }
+.source-box li { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 6px; }
+.source-box .src-name { font-weight: 700; color: var(--ink); margin-right: 6px; }
+.source-box a { color: var(--cat-global); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+@media (max-width: 640px) { .source-box { padding: 0 20px; margin-top: -56px; } }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -124,6 +135,24 @@
   <div class="article-body">
     {{ article.body_html|safe }}
   </div>
+
+  {# SOURCE_BOX_V1 — 국내·회고 기사 원문 출처 #}
+  {% if article.category == '국내' or article.category == '회고' %}
+  {% with links=article.source_links %}
+  {% if links %}
+  <aside class="source-box" aria-label="원문 출처">
+    <div class="source-box-inner">
+      <p class="source-box-head">원문 출처</p>
+      <ul>
+        {% for s in links %}
+        <li><span class="src-name">{{ s.name }}</span>{% if s.title %}{{ s.title }} {% endif %}<a href="{{ s.url }}" target="_blank" rel="noopener nofollow">원문 보기</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+  {% endif %}
+  {% endwith %}
+  {% endif %}
 
   {% if related_articles %}
   <aside class="related-section">
