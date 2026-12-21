@@ -24,14 +24,14 @@
     {% for article in articles %}
 
     {% if forloop.counter == 14 %}
-    <div class="ad-slot ad-slot-2" aria-label="광고 영역 2">
-      <a class="cf-ad-banner" href="https://www.youtube.com/@farmslink" target="_blank" rel="noopener sponsored" aria-label="돼지배움터 유튜브 채널 광고: 유튜브로 이동" style="text-decoration:none">
+    <div class="fl-slot fl-slot-2" aria-label="광고 영역 2">
+      <a class="cf-fl-banner" href="https://www.youtube.com/@farmslink" target="_blank" rel="noopener sponsored" aria-label="돼지배움터 유튜브 채널 광고: 유튜브로 이동" style="text-decoration:none">
         <div class="cf-tech-lines" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </div>
-        <div class="cf-ad-content">
+        <div class="cf-fl-content">
           <div class="cf-brand-block">
-            <div class="cf-ad-label">YouTube Channel</div>
+            <div class="cf-fl-label">YouTube Channel</div>
             <div class="cf-brand-name">돼지<span>배움터</span></div>
           </div>
           <div class="cf-message-block">
@@ -53,41 +53,51 @@
     {% endif %}
 
     {% if forloop.counter == 6 %}
-    <div class="ad-slot" aria-label="광고 영역">
-      <a class="ad-banner" href="https://smartstore.naver.com/farmslinkstore" target="_blank" rel="noopener sponsored" aria-label="팜스링크스토어 광고: 네이버 스마트스토어로 이동" style="display:block;text-decoration:none">
-        <div class="ad-tag">광고</div>
-        <div class="ad-content">
-          <div class="ad-left">
-            <div class="ad-emoji-wrap">🛒</div>
-            <div class="ad-brand">팜스링크스토어</div>
-            <div class="ad-tagline">FarmsLink Store</div>
-          </div>
-          <div class="ad-center">
-            <div class="ad-headline">양돈장에 필요한 장비, <em>팜스링크스토어</em>에서 한 번에</div>
-            <div class="ad-body">
-              <strong>모돈 등각기</strong> · <strong>축사용 LED 방습등</strong> · 양돈 현장 장비와 소모품
-            </div>
-            <div class="ad-pills">
-              <span class="pill">🐖 양돈 전문 셀렉션</span>
-              <span class="pill">🟢 네이버 스마트스토어</span>
-              <span class="pill">💳 네이버페이 결제</span>
-            </div>
-          </div>
-          <div class="ad-right">
-            <div class="ad-price-box">
-              <div class="ad-price-label">온라인 스토어</div>
-              <div class="ad-price">OPEN</div>
-              <div class="ad-cta-btn">구경하기 →</div>
-            </div>
-          </div>
-        </div>
+    <div class="fl-slot" aria-label="광고 영역">
+      <a class="fls-card" href="https://smartstore.naver.com/farmslinkstore" target="_blank" rel="noopener sponsored" aria-label="팜스링크스토어 광고: 네이버 스마트스토어로 이동">
+        <span class="fls-tag">광고</span>
+        <span class="fls-search" aria-hidden="true">
+          <span class="fls-n">N</span>
+          <span class="fls-box"><span class="fls-cursor"></span><span class="fls-word">팜스링크스토어</span><span class="fls-tri"></span></span>
+        </span>
+        <span class="fls-copy">
+          <span class="fls-head">네이버에서 <b>팜스링크스토어</b>를 검색하세요</span>
+          <span class="fls-sub">모돈 등각기 · 축사용 LED 방습등 · 양돈 현장 장비와 소모품</span>
+        </span>
+        <span class="fls-cta">스토어 가기 →</span>
       </a>
+      <style>
+      .fls-card{position:relative;display:flex;align-items:center;gap:22px;padding:16px 22px;background:#fff;border:1px solid #d6e6d3;border-radius:10px;text-decoration:none;color:#111;transition:box-shadow .15s}
+      .fls-card:hover{box-shadow:0 4px 16px rgba(58,172,54,.18)}
+      .fls-tag{position:absolute;top:6px;right:10px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8}
+      .fls-search{display:flex;align-items:stretch;gap:6px;flex-shrink:0;height:52px}
+      .fls-n{width:52px;background:#3aac36;color:#fff;font:900 30px/52px Arial,Helvetica,sans-serif;text-align:center}
+      .fls-box{display:flex;align-items:center;gap:10px;border:5px solid #3aac36;padding:0 12px;background:#fff}
+      .fls-cursor{width:5px;height:22px;background:#3aac36}
+      .fls-word{font-size:20px;font-weight:800;color:#231815;letter-spacing:-.02em;white-space:nowrap}
+      .fls-tri{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #3aac36}
+      .fls-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+      .fls-head{font-size:16px;font-weight:700;color:#111;word-break:keep-all}
+      .fls-head b{color:#2f9a2b}
+      .fls-sub{font-size:12px;color:#555}
+      .fls-cta{flex-shrink:0;background:#3aac36;color:#fff;font-size:13px;font-weight:800;padding:9px 14px;border-radius:6px;white-space:nowrap}
+      @media (max-width:600px){
+        .fls-card{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+        .fls-search{height:42px}
+        .fls-n{width:42px;font-size:24px;line-height:42px}
+        .fls-box{border-width:4px;padding:0 10px;gap:8px}
+        .fls-cursor{height:18px;width:4px}
+        .fls-word{font-size:17px}
+        .fls-head{font-size:14px}
+        .fls-sub,.fls-cta{display:none}
+      }
+      </style>
     </div>
     {% endif %}
 
     <style>
-    .ad-slot { padding: 9px 0; border-bottom: 1px solid var(--line); }
-    .ad-banner {
+    .fl-slot { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .fl-banner {
       position: relative;
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
       border-radius: 10px;
@@ -96,8 +106,8 @@
       cursor: pointer;
       transition: transform .15s, box-shadow .15s;
     }
-    .ad-banner:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
-    .ad-banner::before {
+    .fl-banner:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+    .fl-banner::before {
       content: "";
       position: absolute;
       top: -40px; right: -40px;
@@ -105,25 +115,25 @@
       background: radial-gradient(circle, rgba(192,57,43,.25) 0%, transparent 70%);
       pointer-events: none;
     }
-    .ad-tag {
+    .fl-tag {
       position: absolute; top: 8px; right: 12px;
       font-size: 9px; font-weight: 700; letter-spacing: .1em;
       color: rgba(255,255,255,.35);
     }
-    .ad-content { display: flex; align-items: center; gap: 20px; }
-    .ad-left { flex-shrink: 0; text-align: center; }
-    .ad-emoji-wrap { font-size: 36px; line-height: 1; margin-bottom: 4px; }
-    .ad-brand { font-size: 13px; font-weight: 800; color: #fff; letter-spacing: .08em; }
-    .ad-tagline { font-size: 9px; color: rgba(255,255,255,.45); letter-spacing: .1em; text-transform: uppercase; }
-    .ad-center { flex: 1; min-width: 0; }
-    .ad-headline { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 6px; }
-    .ad-headline em { color: #e74c3c; font-style: normal; }
-    .ad-body { font-size: 12px; color: rgba(255,255,255,.7); margin-bottom: 8px; line-height: 1.5; }
-    .ad-body strong { color: #f39c12; }
-    .ad-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fl-content { display: flex; align-items: center; gap: 20px; }
+    .fl-left { flex-shrink: 0; text-align: center; }
+    .fl-emoji-wrap { font-size: 36px; line-height: 1; margin-bottom: 4px; }
+    .fl-brand { font-size: 13px; font-weight: 800; color: #fff; letter-spacing: .08em; }
+    .fl-tagline { font-size: 9px; color: rgba(255,255,255,.45); letter-spacing: .1em; text-transform: uppercase; }
+    .fl-center { flex: 1; min-width: 0; }
+    .fl-headline { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 6px; }
+    .fl-headline em { color: #e74c3c; font-style: normal; }
+    .fl-body { font-size: 12px; color: rgba(255,255,255,.7); margin-bottom: 8px; line-height: 1.5; }
+    .fl-body strong { color: #f39c12; }
+    .fl-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill { font-size: 10px; color: rgba(255,255,255,.8); background: rgba(255,255,255,.1); border-radius: 20px; padding: 3px 8px; white-space: nowrap; }
-    .ad-right { flex-shrink: 0; }
-    .ad-price-box {
+    .fl-right { flex-shrink: 0; }
+    .fl-price-box {
       background: rgba(255,255,255,.1);
       border: 1px solid rgba(255,255,255,.2);
       border-radius: 8px;
@@ -131,21 +141,21 @@
       text-align: center;
       min-width: 90px;
     }
-    .ad-price-label { font-size: 10px; color: rgba(255,255,255,.6); margin-bottom: 2px; }
-    .ad-price { font-size: 22px; font-weight: 900; color: #2ecc71; line-height: 1; margin-bottom: 8px; }
-    .ad-cta-btn {
+    .fl-price-label { font-size: 10px; color: rgba(255,255,255,.6); margin-bottom: 2px; }
+    .fl-price { font-size: 22px; font-weight: 900; color: #2ecc71; line-height: 1; margin-bottom: 8px; }
+    .fl-cta-btn {
       background: #c0392b; color: #fff;
       font-size: 11px; font-weight: 700;
       padding: 5px 10px; border-radius: 4px;
       white-space: nowrap;
     }
     @media (max-width: 600px) {
-      .ad-headline { font-size: 14px; }
-      .ad-body { display: none; }
-      .ad-pills { display: none; }
-      .ad-left .ad-emoji-wrap { font-size: 26px; }
-      .ad-price-box { padding: 8px 10px; min-width: 70px; }
-      .ad-price { font-size: 16px; }
+      .fl-headline { font-size: 14px; }
+      .fl-body { display: none; }
+      .fl-pills { display: none; }
+      .fl-left .fl-emoji-wrap { font-size: 26px; }
+      .fl-price-box { padding: 8px 10px; min-width: 70px; }
+      .fl-price { font-size: 16px; }
     }
     </style>
 
@@ -334,8 +344,8 @@
 }
 
 /* ─── 광고 슬롯 2 (CLEARFARM — GPT 디자인) ─── */
-.ad-slot-2 { padding: 9px 0; border-bottom: 1px solid var(--line); }
-.cf-ad-banner {
+.fl-slot-2 { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.cf-fl-banner {
   position: relative;
   display: flex;
   align-items: center;
@@ -349,8 +359,8 @@
   height: 100px;
   transition: box-shadow .2s;
 }
-.cf-ad-banner:hover { box-shadow: 0 4px 16px rgba(37,99,235,.12); }
-.cf-ad-banner::after {
+.cf-fl-banner:hover { box-shadow: 0 4px 16px rgba(37,99,235,.12); }
+.cf-fl-banner::after {
   content: "";
   position: absolute; top: 0; right: 0;
   width: 220px; height: 100%;
@@ -368,12 +378,12 @@
 .cf-tech-lines span:nth-child(2){top:24px;width:52px}
 .cf-tech-lines span:nth-child(3){top:40px;width:64px}
 .cf-tech-lines span:nth-child(4){top:56px;width:42px}
-.cf-ad-content {
+.cf-fl-content {
   display: flex; align-items: center; gap: 24px;
   padding: 0 22px; height: 100%; position: relative; z-index: 1;
 }
 .cf-brand-block { width: 150px; flex-shrink: 0; }
-.cf-ad-label {
+.cf-fl-label {
   display: inline-block; margin-bottom: 4px;
   font-size: 10px; font-weight: 700; letter-spacing: .08em;
   color: #64748b; text-transform: uppercase;
@@ -410,9 +420,9 @@
   box-shadow: 0 2px 6px rgba(29,78,216,.22);
   transition: background .15s;
 }
-.cf-ad-banner:hover .cf-cta-button { background: #1e40af; }
+.cf-fl-banner:hover .cf-cta-button { background: #1e40af; }
 @media (max-width: 600px) {
-  .cf-ad-banner { height: auto; padding: 14px 0; }
+  .cf-fl-banner { height: auto; padding: 14px 0; }
   .cf-tech-lines { display: none; }
   .cf-headline { font-size: 18px; white-space: normal; word-break: keep-all; }
   .cf-metrics { display: none; }
