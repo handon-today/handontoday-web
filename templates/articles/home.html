@@ -25,30 +25,37 @@
 
     {% if forloop.counter == 14 %}
     <div class="fl-slot fl-slot-2" aria-label="광고 영역 2">
-      <a class="cf-fl-banner" href="https://www.youtube.com/@farmslink" target="_blank" rel="noopener sponsored" aria-label="돼지배움터 유튜브 채널 광고: 유튜브로 이동" style="text-decoration:none">
-        <div class="cf-tech-lines" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-        <div class="cf-fl-content">
-          <div class="cf-brand-block">
-            <div class="cf-fl-label">YouTube Channel</div>
-            <div class="cf-brand-name">돼지<span>배움터</span></div>
-          </div>
-          <div class="cf-message-block">
-            <div class="cf-headline">양돈 현장,<br>영상으로<br>배웁니다</div>
-            <ul class="cf-metrics">
-              <li>농장 현장 영상</li>
-              <li>전문가 강의</li>
-              <li>구독자 3천+</li>
-              <li>무료 시청</li>
-            </ul>
-          </div>
-        </div>
-        <div class="cf-cta-wrap">
-          <div class="cf-cta-button" style="flex-direction:column;height:auto;padding:8px 14px;line-height:1.4">채널<br>보러<br>가기</div>
-        </div>
-        <div style="position:absolute;top:6px;right:10px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8">광고</div>
+      <a class="flp-band" href="https://www.youtube.com/@farmslink" target="_blank" rel="noopener sponsored" aria-label="돼지배움터 유튜브 채널 광고: 유튜브로 이동">
+        <span class="flp-tag">광고</span>
+        <span class="flp-circle"><svg class="flp-pig" viewBox="0 0 64 60" aria-hidden="true"><path d="M8 6 L24 14 L12 26 Z" fill="#ef8d86" stroke="#ef8d86" stroke-width="6" stroke-linejoin="round"/><path d="M56 6 L40 14 L52 26 Z" fill="#ef8d86" stroke="#ef8d86" stroke-width="6" stroke-linejoin="round"/><circle cx="32" cy="33" r="24" fill="#ef8d86"/><ellipse cx="32" cy="38" rx="12" ry="8.5" fill="#fefaee"/><ellipse cx="27.5" cy="38" rx="2.6" ry="3.4" fill="#454545"/><ellipse cx="36.5" cy="38" rx="2.6" ry="3.4" fill="#454545"/></svg></span>
+        <span class="flp-copy">
+          <span class="flp-word">돼지배움터 <b><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#ff0000"/></svg>YouTube</b></span>
+          <span class="flp-pill">돼지에 대한 모든것</span>
+        </span>
+        <span class="flp-cta"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>채널 보러 가기</span>
       </a>
+      <style>
+      @import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap&text=%EB%8F%BC%EC%A7%80%EB%B0%B0%EC%9B%80%ED%84%B0');
+      .flp-band{position:relative;display:flex;align-items:center;gap:20px;padding:16px 24px;background:#c96563;border-radius:10px;text-decoration:none;color:#fff;transition:filter .15s}
+      .flp-band:hover{filter:brightness(1.05)}
+      .flp-tag{position:absolute;top:6px;right:10px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#f6d9d6}
+      .flp-circle{width:64px;height:64px;border-radius:50%;background:#fefaee;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+      .flp-pig{width:46px;height:43px;display:block}
+      .flp-copy{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+      .flp-word{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'Do Hyeon','Black Han Sans','Noto Sans KR',sans-serif;font-size:34px;line-height:1;color:#fff;white-space:nowrap}
+      .flp-word b{display:inline-flex;align-items:center;gap:5px;font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:800}
+      .flp-word svg,.flp-cta svg{width:24px;height:17px;flex-shrink:0}
+      .flp-pill{display:inline-block;background:#fefaee;color:#9b3f3d;font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;white-space:nowrap}
+      .flp-cta{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;background:#fff;color:#c00000;font-size:14px;font-weight:800;padding:10px 16px;border-radius:20px;white-space:nowrap}
+      @media (max-width:600px){
+        .flp-band{flex-wrap:wrap;gap:10px 12px;padding:14px}
+        .flp-circle{width:52px;height:52px}
+        .flp-pig{width:38px;height:35px}
+        .flp-word{font-size:26px;gap:8px}
+        .flp-word b{font-size:15px}
+        .flp-cta{order:4;width:100%;justify-content:center}
+      }
+      </style>
     </div>
     {% endif %}
 
